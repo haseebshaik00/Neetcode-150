@@ -20,7 +20,7 @@ class Solution {
             int n = nums.size();
             vector<int> ans;
             unordered_map<int, int> freq;
-            vector<vector<int>> bucket(n+1);
+            vector<vector<int>> bucket(n+1); // define a 2d array of size n+1, to store the frequency of each number
             for(auto &x: nums) ++freq[x];
             for(auto &[num, size]: freq) bucket[size].push_back(num);
             for(int i=n; i>=0 && ans.size() < k; --i){
