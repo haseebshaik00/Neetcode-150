@@ -42,20 +42,22 @@ bool checkInclusion(string s1, string s2) {
 
 // Similar to Approach 1!
 bool checkInclusion(string s1, string s2) {
-    int sl1=s1.length(), sl2=s2.length(), matches=0, A[26]={0}, B[26]={0};
-    if(sl1 > sl2) return false;
-    for(int i=0; i<sl1; ++i){
-        ++A[s1[i]-'a'];
-        ++B[s2[i]-'a'];
+    int A[26]={0}, B[26]={0}, matches=0, n=s1.length();
+    if(n > s2.length()) return false;
+    for(int i=0; i<n; ++i){
+        ++A[s1[i] - 'a'];
+        ++B[s2[i] - 'a'];
     }
     for(int i=0; i<26; ++i) if(A[i] == B[i]) ++matches;
     if(matches == 26) return true;
-    for(int i=sl1; i<sl2; ++i){
-        int in = s2[i]-'a', out = s2[i-sl1]-'a';
-        if(A[in] == B[in]) --matches; ++B[in];
-        if(A[in] == B[in]) ++matches;
-        if(A[out] == B[out]) --matches; --B[out];
+    for(int i=n; i<s2.length(); ++i){
+        int out = s2[i-n]-'a', in = s2[i]-'a';
+        if(A[out] == B[out]) --matches;
+        --B[out];
         if(A[out] == B[out]) ++matches;
+        if(A[in] == B[in]) --matches;
+        ++B[in];
+        if(A[in] == B[in]) ++matches;
         if(matches == 26) return true;
     }
     return false;

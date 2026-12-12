@@ -1,3 +1,62 @@
+// Final Approach: Neetcode Solution: Time: O(n + m) | Space: O(1)
+// A[]  = Required character frequencies from t.
+// B[]  = Current window character frequencies from s.
+// need = Number of distinct characters required.
+// have = Number of distinct characters whose required
+//        frequencies are fully satisfied.
+
+// Count distinct requirements when A[x-'A'] becomes 1.
+
+// Expand until have == need.
+// Shrink while have == need.
+// Record the minimum valid window before each removal.
+
+// Increment have when B[in] == A[in] (requirement satisfied).
+// Decrement have when B[out] < A[out] (requirement unsatisfied).
+// Surplus character occurrences do not affect have.
+
+// Time Complexity: O(n + m) — deterministic worst case.
+// Auxiliary Space Complexity: O(1) — two fixed-size arrays of 64 integers.
+
+// n = s.length(), m = t.length().
+// Initializing required frequencies takes O(m).
+// Both pointers i and j move forward at most n times.
+// Frequency array operations take deterministic O(1) time.
+// Unlike unordered_map, there is no hashing or collision overhead.
+
+// A[64] and B[64] are sufficient for uppercase and lowercase
+// English letters under ASCII encoding:
+// 'A'-'A' = 0,  'Z'-'A' = 25
+// 'a'-'A' = 32, 'z'-'A' = 57
+
+// Auxiliary space excludes input string copies and output substring.
+// Passing strings by value may incur O(n + m) additional copy space.
+
+    string minWindow(string s, string t) {
+        int n=s.length(), m=t.length(), need=0, have=0, i=0, left=-1, right=-1, bestLen=INT_MAX, A[64]={0}, B[64]={0};
+        if(n < m) return "";
+        for(auto &x:t) 
+        // Count distinct requirements
+            if(++A[x-'A'] == 1) ++need;
+        for(int j=0; j<n; ++j){
+            int in = s[j]-'A'; ++B[in];
+            // Expansion: requirement becomes satisfied
+            if(A[in] && B[in] == A[in]) ++have;
+            while(have == need){
+                if(j-i+1 < bestLen){
+                    left = i; right=j;
+                    bestLen = right-left+1;
+                }
+                int out = s[i]-'A'; --B[out];
+                // Shrinking: requirement becomes unsatisfied
+                if(A[out] && B[out] < A[out]) --have;
+                ++i;
+            }
+        }
+        return bestLen == INT_MAX ? "" : s.substr(left, bestLen);
+    }
+
+
 // Apporach 1 : Time: O(64m)
 class Solution {
 public:
@@ -56,7 +115,7 @@ public:
     }
 };
 
-//Final Approach: O(M+N)
+//Final 2: O(M+N)
 string minWindow(string s, string t) {
     int n=s.length(), missing = t.length(), start=0, bestLen=INT_MAX, need[128]={0}, l=0;
     for(auto &x: t) ++need[x];
