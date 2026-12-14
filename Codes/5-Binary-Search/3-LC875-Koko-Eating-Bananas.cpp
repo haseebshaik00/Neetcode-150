@@ -5,8 +5,8 @@ public:
     // Search Space - O to M
     bool canFinish(vector<int>& piles, int h, int mid){
         long long int timeTaken = 0;
-        // ceil(x / mid) = (x + mid - 1) / mid
-        for(auto &x: piles) timeTaken += (x+mid-1)/mid;
+        // Concept $: Ceil Replacement: ceil(x / mid) = (x + mid - 1) / mid 
+        for(auto &x: piles) timeTaken += (x+mid-1)/mid; 
         return timeTaken <= h;
     }
 
