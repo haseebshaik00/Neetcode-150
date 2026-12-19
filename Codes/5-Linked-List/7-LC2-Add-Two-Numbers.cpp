@@ -12,7 +12,7 @@ class Solution {
 public:
     // Time: O(max(n, m)) | Space: O(max(n, m))
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        ListNode *head = new ListNode();
+        ListNode *head = new ListNode(); // use static dummy node - to avoid memory leak!
         ListNode *temp = head;
         int carry = 0;
         while(l1 || l2 || carry){
