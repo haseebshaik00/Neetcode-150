@@ -1,3 +1,34 @@
+// Time: O(n) | Space: O(n) due to recursion
+class Solution {
+    public:
+        ListNode* reverseList(ListNode* head){
+            if(!head || !head->next) return head;
+            ListNode *newHead = reverseList(head->next);
+            head->next->next = head;
+            head->next = nullptr;
+            return newHead;
+        }
+    
+        ListNode* mergeList(ListNode* l1, ListNode *l2){
+           if(!l2) return l1;
+           l1->next = mergeList(l2, l1->next);
+           return l1;
+        }
+    
+        void reorderList(ListNode* head) {
+            if(!head || !head->next) return;
+            ListNode *slow=head, *fast=head;
+            while(fast->next && fast->next->next){
+                slow=slow->next;
+                fast=fast->next->next;
+            }
+            ListNode *otherHead = slow->next;
+            slow->next = nullptr;
+            otherHead = reverseList(otherHead);
+            mergeList(head, otherHead);
+        }
+    };
+
 /**
  * Definition for singly-linked list.
  * struct ListNode {

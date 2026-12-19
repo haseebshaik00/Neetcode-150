@@ -14,3 +14,4 @@ Happy Leetcoding!
 - Concept 2: ./1-Arrays-Hashing/6-encode-decode.cpp
 - Concept 3: ./assets/Concept3.png
 - Concept 4: ./5-Binary-Search/3-LC875-Koko-Eating-Bananas.cpp
+- Concept 5: ./assets/Concept4-CPP_Pointers_and_References.md

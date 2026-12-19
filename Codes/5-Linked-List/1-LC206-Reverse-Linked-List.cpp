@@ -11,13 +11,13 @@
 class Solution {
 public:
     // Approach 1 : Recursive | Time: O(n) | Space: O(1)
-    // ListNode* reverseList(ListNode* head) {
-    //     if(!head || !(head->next)) return head;
-    //     ListNode* newHead = reverseList(head->next);
-    //     head->next->next = head;
-    //     head->next = nullptr;
-    //     return newHead;
-    // }
+    ListNode* reverseList(ListNode* head) {
+        if(!head || !(head->next)) return head;
+        ListNode* newHead = reverseList(head->next);
+        head->next->next = head;
+        head->next = nullptr;
+        return newHead;
+    }
 
     // Approach 2 : Iterative | Time: O(n) | Space: O(1)
     ListNode* reverseList(ListNode* head) {
